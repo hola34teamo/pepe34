@@ -1,0 +1,73 @@
+import pygame
+import sys
+
+# Inicializar
+pygame.init()
+
+# Pantalla
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Mini Minecraft 2D")
+
+# Colores
+WHITE = (255, 255, 255)
+GREEN = (34, 177, 76)
+BROWN = (139, 69, 19)
+BLUE = (0, 162, 232)
+
+# Tamaño de bloque
+BLOCK_SIZE = 40
+
+# Mundo (0 = aire, 1 = tierra, 2 = pasto)
+world = [
+    [0]*20 for _ in range(10)
+]
+
+# Crear suelo
+for x in range(20):
+    world[8][x] = 2
+    world[9][x] = 1
+
+# Jugador
+player_x = 5
+player_y = 5
+
+clock = pygame.time.Clock()
+
+while True:
+    screen.fill(BLUE)
+
+    # Eventos
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT]:
+        player_x -= 1
+    if keys[pygame.K_RIGHT]:
+        player_x += 1
+    if keys[pygame.K_UP]:
+        player_y -= 1
+    if keys[pygame.K_DOWN]:
+        player_y += 1
+
+    # Dibujar mundo
+    for y in range(len(world)):
+        for x in range(len(world[y])):
+            block = world[y][x]
+            rect = pygame.Rect(x*BLOCK_SIZE, y*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE)
+
+            if block == 1:
+                pygame.draw.rect(screen, BROWN, rect)
+            elif block == 2:
+                pygame.draw.rect(screen, GREEN, rect)
+
+    # Dibujar jugador
+    player_rect = pygame.Rect(player_x*BLOCK_SIZE, player_y*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE)
+    pygame.draw.rect(screen, WHITE, player_rect)
+
+    pygame.display.flip()
+    clock.tick(10)
